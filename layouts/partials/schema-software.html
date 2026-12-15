@@ -17,13 +17,13 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": {{ $appName | jsonify }},
-  "operatingSystem": {{ delimit ($app.platforms | default slice) ", " | jsonify }},
+  "name": {{ $appName }},
+  "operatingSystem": {{ delimit ($app.platforms | default slice) ", " }},
   "applicationCategory": "MultimediaApplication",
-  "url": {{ $page.Permalink | jsonify }}
+  "url": {{ $page.Permalink }}
   {{- with $app.appStoreUrl -}}
   ,
-  "installUrl": {{ . | jsonify }}
+  "installUrl": {{ . }}
   {{- end -}}
   {{- with $app.pricing -}}
     {{- with .full -}}

@@ -1,97 +1,68 @@
 ---
-title: "StillMotion - Features | Media Viewer for iOS, iPadOS & macOS"
+title: "StillMotion — A photo and video viewer for iPhone and iPad"
 linkTitle: "StillMotion"
-description: "Supports 20+ formats including RAW, MKV, and WebM. Slideshow, tile view, play any video format. Dropbox integration. Google Drive and Google Photos coming soon. No ads. One-time purchase."
-layout: "single"
-showTableOfContents: false
+description: "Enjoy photos and videos in the same slideshow. Browse your media, compare up to 30 items in tile view, and connect to Dropbox. Preparing for release on iPhone and iPad."
+layout: "stillmotion"
 app:
   slug: "stillmotion"
-  tagline: "Images and videos, without boundaries."
-  icon: "images/apps/stillmotion/icon.png"
-  platforms:
-    - iOS
-    - iPadOS
-    - macOS
-  appStoreUrl: "https://apps.apple.com/app/stillmotion/id6737835203"
-  status: "released"
+  platforms: ["iOS", "iPadOS"]
+  status: "coming_soon"
+showTableOfContents: false
+showcase:
+  platform: "A media viewer for iPhone and iPad"
+  headline: "One slideshow for photos and videos."
+  intro: "Go from a still of the shore to a clip of the waves. Select photos and videos together and play them in order on your iPhone or iPad."
+  navigation: "On this page"
+  explore: "See the app"
+  sourcesLink: "Media sources"
+  availability: "Coming to iPhone and iPad. No ads."
+  featuresTitle: "See the whole trip, or look closer."
   features:
-    - title: "Seamless Slideshow"
-      description: "Mix images and videos. Play them together. Crossfade, shuffle, custom intervals -- all adjustable in real time, without stopping playback."
-    - title: "Tile View"
-      description: "Up to 30 items, one screen. Compare images and videos side by side. Auto-layout adapts to your media count. Drag to rearrange, pinch to zoom. Videos play inline."
-    - title: "Play Any Video"
-      description: "No format left behind. MP4, MOV, MKV, WebM, FLV, WMV, AVI and more. Whatever your video format, it just plays."
-    - title: "Flexible Media Sources"
-      description: "Your media, wherever it lives. Photos, Files, Dropbox, Local Server, SSH/SFTP. One app for all of it."
-  pricing:
-    free:
-      - "Flexible media sources"
-      - "20+ format support"
-      - "Basic slideshow"
-      - "Media browser"
-      - "Favorites & history"
-      - "Dark mode"
-    full:
-      price: "$4.99 (one-time)"
-      extras:
-        - "Tile view (up to 30)"
-        - "Advanced slideshow"
-        - "Video speed control"
-        - "Offline download"
-        - "Folder recursive mode"
-        - "Vector SVG rendering"
-        - "Selection mode"
-  formats:
-    - category: "Image"
-      items: ["JPEG", "PNG", "HEIC", "HEIF", "WebP", "TIFF", "BMP", "AVIF", "GIF", "ICO"]
-    - category: "RAW"
-      items: ["DNG", "CR2", "NEF", "ARW"]
-    - category: "Video"
-      items: ["MP4", "MOV", "MKV", "WebM", "FLV", "WMV", "AVI", "M4V", "3GP", "TS"]
-    - category: "Other"
-      items: ["SVG", "M3U8"]
-  mediaSources:
-    - name: "Photos"
-      status: "available"
-    - name: "Files"
-      status: "available"
+    - title: "One slideshow for photos and videos"
+      text: "A photo, followed by a video, without opening each file separately. Pro adds shuffle and adjustable intervals."
+    - title: "Up to 30 items, side by side"
+      text: "Compare photos or play videos in a tile layout that adapts to your selection. Drag to rearrange. Available with Pro."
+    - title: "Familiar formats, and a few more"
+      text: "Open JPEG, HEIC, GIF and WebP, along with RAW images and videos such as MKV and WebM. Compatibility depends on the file contents and your device."
+    - title: "Take favorites offline"
+      text: "With Pro, save a selection inside StillMotion before you leave. Export supported items to Photos or Files whenever you choose."
+  sourcesTitle: "Browse right where you store your media."
+  sourcesIntro: "Scan the thumbnails first. StillMotion caches recently viewed media on your device to open it faster next time."
+  sources:
+    - name: "Photos & Files"
+      text: "Browse your device's photo library and media in folders selected through Files."
     - name: "Dropbox"
-      status: "available"
-    - name: "Local Server"
-      status: "available"
-    - name: "SSH / SFTP"
-      status: "available"
+      status: "In development"
+      text: "Browse folders and view media in the account you authorize. StillMotion does not modify the originals in Dropbox."
     - name: "Google Drive"
-      status: "coming_soon"
+      status: "In development"
+      text: "Browse My Drive and shared drives, then view photos and stream videos with read-only access."
     - name: "Google Photos"
-      status: "coming_soon"
-  screenshots:
-    - alt: "Tile view — photos and videos side by side"
-      src: "images/apps/stillmotion/screenshots/en/tile.png"
-    - alt: "One viewer for everything"
-      src: "images/apps/stillmotion/screenshots/en/viewer.png"
-    - alt: "Media browser"
-      src: "images/apps/stillmotion/screenshots/en/browser.png"
-    - alt: "All your sources"
-      src: "images/apps/stillmotion/screenshots/en/sources.png"
-  screenshotsDraft: false
-  localServer:
-    description: "Your PC media, on your device."
-    downloadUrl: "/en/downloads/stillmotion-server/"
+      status: "In development"
+      text: "An integration for photos and videos you explicitly select in Google Photos Picker. It does not automatically read your entire library."
+    - name: "Local Server"
+      text: "Run the companion server on a computer on your network. Scan its QR code to connect and browse your media."
+    - name: "SSH / SFTP"
+      text: "Connect to a server you manage. Credentials are stored in your device's Keychain."
+  cloudNote: "Cloud integrations depend on provider approval and availability. Your own cloud storage charges follow your agreement with each provider."
+  pricingTitle: "Start free. Upgrade once if you need more."
+  freeTitle: "Free"
+  freeIntro: "Everyday viewing and slideshows, without ads."
+  free: ["Access to released media sources", "Photo and video viewing, and basic slideshows", "Search, favorites and history"]
+  proPrice: "One-time purchase. See the App Store for pricing when released."
+  pro: ["Tile view for up to 30 items", "Slideshow shuffle and custom intervals", "Video playback speed controls", "Offline downloads and recursive folder browsing", "Sharp vector SVG zoom"]
+  faqTitle: "Before you start."
+  faq:
+    - q: "Which devices are supported?"
+      a: "This release is planned for iPhone and iPad. The current build requires iOS 26.2 or iPadOS 26.2 or later."
+    - q: "Are my photos or videos sent to the developer?"
+      a: "No media is sent to the developer's servers. The app connects to the source you choose and keeps display caches on your device. Cloud integrations communicate with their provider for authorization and media retrieval."
+    - q: "Can I disconnect and delete stored data?"
+      a: "Signing out in Accounts removes the service's tokens from your device. Clear caches in Settings, and delete offline downloads separately. You can also revoke access in your Google or Dropbox account settings."
+    - q: "Will every file play?"
+      a: "Even supported extensions can contain codecs, encryption or damaged data that cannot be played. Device capabilities also matter. Try your files in the free version before purchasing Pro."
+  privacy: "Privacy policy"
+  terms: "Terms of use"
+  contact: "Contact"
+  server: "Companion server"
 ---
-
-## Images and videos, without boundaries.
-
-Stop worrying about formats.
-Browse all your photos and videos in one app, no matter where they're from.
-
-## On every Apple device.
-
-iPhone, iPad, Mac.
-One universal app, one purchase. Your media viewer on every device you own.
-
-## Start free. Upgrade when you're ready.
-
-No ads. Use it free, for as long as you want.
-When you're ready for more, unlock everything for $4.99.
-One-time purchase, no subscription. It's yours forever.

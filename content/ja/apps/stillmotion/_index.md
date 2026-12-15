@@ -1,97 +1,68 @@
 ---
-title: "StillMotion - 機能紹介 | iOS/iPadOS/macOS対応メディアビューア"
+title: "StillMotion — 写真と動画を一緒に楽しむ、iPhone・iPad用ビューア"
 linkTitle: "StillMotion"
-description: "RAW、MKV、WebMなど20種類以上のフォーマットに対応。スライドショー、並べて表示、あらゆる動画フォーマットを再生。Dropbox連携。Google Drive・Google Photos対応予定。広告なし・買い切り。"
-layout: "single"
-showTableOfContents: false
+description: "写真と動画を同じスライドショーで。最大30枚のタイル表示、Dropboxや端末内のファイルの閲覧に対応。iPhone・iPad向けにリリース準備中。"
+layout: "stillmotion"
 app:
   slug: "stillmotion"
-  tagline: "画像も動画も、区別なく。"
-  icon: "images/apps/stillmotion/icon.png"
-  platforms:
-    - iOS
-    - iPadOS
-    - macOS
-  appStoreUrl: "https://apps.apple.com/app/stillmotion/id6737835203"
-  status: "released"
+  platforms: ["iOS", "iPadOS"]
+  status: "coming_soon"
+showTableOfContents: false
+showcase:
+  platform: "iPhone・iPad向けメディアビューア"
+  headline: "写真の続きに、動画がある。"
+  intro: "海辺の一枚から、波の音がする動画へ。写真も動画も、選んだ順にひとつのスライドショーで楽しめます。"
+  navigation: "ページ内の案内"
+  explore: "実際の画面を見る"
+  sourcesLink: "対応する保存先"
+  availability: "iPhone・iPad向けに公開準備中。広告なし。"
+  featuresTitle: "同じ旅を、いろんな見方で。"
   features:
-    - title: "シームレスなスライドショー"
-      description: "画像と動画を混ぜて、連続再生。クロスフェード、シャッフル、再生間隔のカスタマイズも自由自在。再生中にリアルタイムで設定変更。止める必要はありません。"
-    - title: "並べて表示"
-      description: "最大30枚を、1画面に。画像も動画も一度に並べて確認できる。メディア数に応じて自動レイアウト。ドラッグで並び替え、ピンチズームで拡大。動画はインラインで再生。"
-    - title: "あらゆる動画を再生"
-      description: "再生できない動画フォーマットは、もうありません。MP4やMOVはもちろん、MKV、WebM、FLV、WMV、AVIまで。フォーマットを気にせず、すべての動画をそのまま再生できます。"
-    - title: "多彩なメディアソース"
-      description: "保存場所を選ばない。写真アプリ、ファイルアプリ、Dropbox、ローカルサーバー、SSH/SFTP。どこにあるメディアも、ひとつのアプリで。"
-  pricing:
-    free:
-      - "多彩なメディアソース"
-      - "20種類以上のフォーマット"
-      - "基本スライドショー"
-      - "メディアブラウザ"
-      - "お気に入り・履歴"
-      - "ダークモード"
-    full:
-      price: "¥800（買い切り）"
-      extras:
-        - "並べて表示（最大30枚）"
-        - "高度なスライドショー"
-        - "動画速度コントロール"
-        - "オフラインダウンロード"
-        - "フォルダ再帰モード"
-        - "ベクターSVG表示"
-        - "選択モード"
-  formats:
-    - category: "画像"
-      items: ["JPEG", "PNG", "HEIC", "HEIF", "WebP", "TIFF", "BMP", "AVIF", "GIF", "ICO"]
-    - category: "RAW"
-      items: ["DNG", "CR2", "NEF", "ARW"]
-    - category: "動画"
-      items: ["MP4", "MOV", "MKV", "WebM", "FLV", "WMV", "AVI", "M4V", "3GP", "TS"]
-    - category: "その他"
-      items: ["SVG", "M3U8"]
-  mediaSources:
-    - name: "写真アプリ"
-      status: "available"
-    - name: "ファイルアプリ"
-      status: "available"
+    - title: "写真と動画が続くスライドショー"
+      text: "写真を眺めて、次は動画を再生。ファイルをひとつずつ開き直す手間がありません。Proではシャッフルや表示間隔も調整できます。"
+    - title: "最大30枚を並べて表示"
+      text: "写真を見比べたり、動画を並べて再生したり。枚数に応じてレイアウトが変わり、ドラッグで並び順を調整できます。Proで利用できます。"
+    - title: "いつもの形式も、少し珍しい形式も"
+      text: "JPEG、HEIC、GIF、WebPに加え、RAW画像やMKV、WebMなどにも対応。ファイルの内容や端末によっては表示・再生できない場合があります。"
+    - title: "電波の届かない場所でも"
+      text: "Proなら、出発前にアプリ内へまとめて保存できます。対応するファイルは、保存後に「写真」や「ファイル」へも書き出せます。"
+  sourcesTitle: "いつもの保存先から、すぐに。"
+  sourcesIntro: "まずはサムネイルで一覧を表示。見たことのある写真や動画は、端末のキャッシュを使ってすばやく開きます。"
+  sources:
+    - name: "写真アプリ・ファイル"
+      text: "端末の写真ライブラリや、ファイルアプリで選んだフォルダのメディアを閲覧。"
     - name: "Dropbox"
-      status: "available"
-    - name: "ローカルサーバー"
-      status: "available"
-    - name: "SSH / SFTP"
-      status: "available"
+      status: "公開準備中"
+      text: "許可したアカウントのフォルダを開き、画像や動画を閲覧。Dropbox内の原本は変更しません。"
     - name: "Google Drive"
-      status: "coming_soon"
+      status: "提供準備中"
+      text: "マイドライブと共有ドライブのフォルダをたどり、写真や動画を読み取り専用で開きます。"
     - name: "Google Photos"
-      status: "coming_soon"
-  screenshots:
-    - alt: "並べて表示 — 最大30枚を1画面で同時に再生"
-      src: "images/apps/stillmotion/screenshots/ja/tile.png"
-    - alt: "画像も動画も、区別なく閲覧できるビューア"
-      src: "images/apps/stillmotion/screenshots/ja/viewer.png"
-    - alt: "メディアブラウザ"
-      src: "images/apps/stillmotion/screenshots/ja/browser.png"
-    - alt: "多彩なメディアソース"
-      src: "images/apps/stillmotion/screenshots/ja/sources.png"
-  screenshotsDraft: false
-  localServer:
-    description: "PCのメディアを、手元のデバイスで。"
-    downloadUrl: "/ja/downloads/stillmotion-server/"
+      status: "提供準備中"
+      text: "Google Photos Pickerで自分が選んだ写真・動画を開く連携を準備中。ライブラリ全体を自動取得しません。"
+    - name: "ローカルサーバー"
+      text: "同じネットワーク上のPCに専用サーバーを起動。QRコードで接続して、PCのメディアを閲覧できます。"
+    - name: "SSH / SFTP"
+      text: "自分で管理するサーバーに接続。認証情報は端末のKeychainに保存します。"
+  cloudNote: "クラウド連携は各社の審査・提供条件により変更される場合があります。ユーザー自身のクラウドストレージ利用料は各サービスの契約に従います。"
+  pricingTitle: "無料で使う。必要な機能を買い切りで。"
+  freeTitle: "無料版"
+  freeIntro: "基本の閲覧とスライドショーを、広告なしで。"
+  free: ["公開済みのメディアソースへのアクセス", "画像・動画の閲覧と基本スライドショー", "検索、お気に入り、履歴"]
+  proPrice: "一度の購入で解放。価格は公開時のApp Storeでご確認ください。"
+  pro: ["最大30枚のタイル表示", "シャッフルとスライドショー間隔の変更", "動画の再生速度変更", "オフライン保存とサブフォルダの一括閲覧", "拡大しても鮮明なベクターSVG表示"]
+  faqTitle: "使う前に知っておきたいこと。"
+  faq:
+    - q: "どの端末に対応しますか？"
+      a: "今回のリリース対象はiPhoneとiPadです。現在のビルドはiOS 26.2・iPadOS 26.2以降に対応しています。"
+    - q: "写真や動画は開発者に送られますか？"
+      a: "開発者のサーバーには送信しません。アプリから選んだ保存先に接続し、表示用のキャッシュを端末内に保存します。クラウドサービスには、そのサービスの認証とメディア取得に必要な通信を行います。"
+    - q: "接続や保存したデータを削除できますか？"
+      a: "アカウント画面からサインアウトすると端末内の認証トークンを削除します。キャッシュは設定から削除できます。オフライン保存したファイルは別途削除してください。サービス側の接続許可も、GoogleやDropboxのアカウント設定から取り消せます。"
+    - q: "どんなファイルでも再生できますか？"
+      a: "対応する拡張子でも、コーデックや暗号化、ファイルの破損、端末性能によって再生できない場合があります。無料版で手元のファイルを確認してからProをご検討ください。"
+  privacy: "プライバシーポリシー"
+  terms: "利用規約"
+  contact: "お問い合わせ"
+  server: "PC用サーバー"
 ---
-
-## 画像も動画も、区別なく。
-
-フォーマットを気にする必要は、もうありません。
-撮りためた写真もダウンロードした動画も、ひとつのアプリでまとめて楽しめます。
-
-## あらゆるAppleデバイスで。
-
-iPhone、iPad、Mac。
-ユニバーサルアプリだから、一度購入すればすべてのデバイスで使えます。
-
-## 無料で始める。必要なら、もっと。
-
-広告なし。無料のまま、ずっと使い続けられます。
-もっと使いこなしたくなったら、買い切り ¥800 でフル機能を。
-サブスクなし。一度買えば、ずっとあなたのもの。
