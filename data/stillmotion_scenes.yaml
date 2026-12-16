@@ -1,0 +1,5 @@
+- { id: summit, ja: 雲海に浮かぶ山々, en: Above the clouds }
+- { id: coast, ja: 波打ち際, en: At the water’s edge, video: true }
+- { id: hills, ja: 緑の丘, en: Rolling hills }
+- { id: sky, ja: 夜空のオーロラ, en: Northern lights, video: true }
+- { id: town, ja: 夕暮れの街角, en: Evening in the old town }

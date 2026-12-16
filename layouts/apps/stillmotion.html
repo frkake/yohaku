@@ -1,97 +1,185 @@
-{{ define "main" }}
-{{ $lang := .Site.Language.Lang }}
-{{ $ja := eq $lang "ja" }}
-{{ $c := .Params.showcase }}
-{{ with resources.Get "css/stillmotion.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
-<article class="sm">
-  <section class="sm-hero">
-    <div>
-      <header class="sm-head">
-        {{ with resources.Get "images/apps/stillmotion/icon.png" }}{{ $icon := .Resize "144x webp" }}<img class="nozoom" src="{{ $icon.RelPermalink }}" width="58" height="58" alt="">{{ end }}
-        <div><strong>StillMotion</strong><span>{{ $c.platform }}</span></div>
-      </header>
-      <h1>{{ if $ja }}写真の続きに、<br>動画がある。{{ else }}{{ $c.headline }}{{ end }}</h1>
-      <p class="sm-lead">{{ partial "stillmotion-text.html" $c.intro }}</p>
-      <nav class="sm-links" aria-label="{{ $c.navigation }}"><a href="#features">{{ $c.explore }}</a><a href="#sources">{{ $c.sourcesLink }}</a></nav>
-      <small>{{ partial "stillmotion-text.html" $c.availability }}</small>
+{{- $lang := .Site.Language.Lang -}}
+{{- $ja := eq $lang "ja" -}}
+{{- $c := .Params.showcase -}}
+{{- $scenes := site.Data.stillmotion_scenes -}}
+{{- $icon := (resources.Get "images/apps/stillmotion/icon.png").Resize "144x webp" -}}
+{{- $controls := slice "tiles" "features" "sources" "pricing" "faq" -}}
+<!doctype html>
+<html lang="{{ $lang }}" data-default-appearance="light" data-auto-appearance="true">
+{{ partial "head.html" . }}
+<body class="sm" id="the-top">
+<a class="sm-skip" href="#main-content">{{ i18n "nav.skip_to_main" }}</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a href="#the-top" class="brand"><img src="{{ $icon.RelPermalink }}" width="42" height="42" alt="">StillMotion</a>
+    <nav id="sections" aria-label="{{ $c.navigation }}">
+      {{ range $i, $id := $controls }}<a href="#{{ $id }}">{{ index $c.links $i }}</a>{{ end }}
+    </nav>
+    <div class="utilities">
+      {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" aria-label="{{ .Language.LanguageName }}">{{ partial "sm-icon.html" "globe" }}{{ upper .Lang }}</a>{{ end }}
+      <button type="button" id="appearance-switcher" aria-label="{{ if $ja }}ライト・ダーク切り替え{{ else }}Switch color theme{{ end }}">{{ partial "sm-icon.html" "moon" }}{{ partial "sm-icon.html" "sun" }}</button>
+      <button type="button" class="menu" aria-controls="sections" aria-expanded="false" aria-label="{{ if $ja }}メニュー{{ else }}Menu{{ end }}">{{ partial "sm-icon.html" "menu" }}{{ partial "sm-icon.html" "close" }}</button>
     </div>
-    <figure>
-      <div class="sm-mosaic">
-        <img class="sm-city nozoom" fetchpriority="high" src="/stillmotion/city.webp" alt="{{ if $ja }}夕暮れの街を走るタクシー{{ else }}Taxis on a city street at dusk{{ end }}">
-        <div class="sm-video-tile">
-          <video muted playsinline loop preload="none" poster="/stillmotion/aurora.jpg" src="/stillmotion/aurora.mp4" aria-label="{{ if $ja }}夜空に揺れるオーロラ{{ else }}Northern lights in motion{{ end }}"></video>
-        </div>
-        <img class="nozoom" src="/stillmotion/beach.webp" alt="{{ if $ja }}朝の砂浜と波{{ else }}Waves on a beach at sunrise{{ end }}">
-      </div>
-      <figcaption class="sm-controls" hidden>
-        <button type="button" data-play data-start="{{ if $ja }}動画を再生{{ else }}Play video{{ end }}" data-stop="{{ if $ja }}動画を一時停止{{ else }}Pause video{{ end }}"></button>
-        <button type="button" data-swap aria-pressed="false"><span aria-hidden="true">⇄</span>{{ if $ja }}左右を入れ替える{{ else }}Swap tiles{{ end }}</button>
-      </figcaption>
-    </figure>
-  </section>
-  <section id="features" class="sm-experience">
-    <img class="sm-device nozoom" src="/stillmotion/library-{{ $lang }}.webp" width="600" height="1304" alt="{{ if $ja }}StillMotionで写真と動画を一覧表示したiPhoneの画面{{ else }}StillMotion showing photos and videos in the iPhone media browser{{ end }}">
-    <div><h2>{{ partial "stillmotion-text.html" $c.featuresTitle }}</h2>
-      <div class="sm-features">{{ range $c.features }}<div><h3>{{ partial "stillmotion-text.html" .title }}</h3><p>{{ partial "stillmotion-text.html" .text }}</p></div>{{ end }}</div>
-    </div>
-  </section>
-  <script>
-  (() => {
-    const mosaic = document.querySelector('.sm-mosaic')
-    const clip = mosaic.querySelector('video')
-    const controls = mosaic.nextElementSibling
-    const play = controls.querySelector('[data-play]')
-    const swap = controls.querySelector('[data-swap]')
-    const update = () => { play.textContent = clip.paused ? '▶  ' + play.dataset.start : 'Ⅱ  ' + play.dataset.stop }
-    const start = () => clip.play().catch(update)
-    clip.addEventListener('play', update)
-    clip.addEventListener('pause', update)
-    play.onclick = () => clip.paused ? start() : clip.pause()
-    swap.onclick = () => swap.setAttribute('aria-pressed', String(mosaic.classList.toggle('reversed')))
-    controls.hidden = false
-    update()
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) start()
-  })()
-  </script>
-  <section id="sources" class="sm-section">
-    <h2>{{ partial "stillmotion-text.html" $c.sourcesTitle }}</h2>
-    <p>{{ partial "stillmotion-text.html" $c.sourcesIntro }}</p>
-    <div class="sm-sources">
-      {{ range $c.sources }}
-        <div class="sm-source">
-          <strong>{{ .name }}</strong>{{ with .status }}<span class="sm-state">{{ . }}</span>{{ end }}
-          <p>{{ partial "stillmotion-text.html" .text }}</p>
+  </div>
+</header>
+<main id="main-content">
+  <noscript><style>.film,.tools,#how,.screen-cover,.watch,.menu{display:none!important}</style></noscript>
+  <section class="hero">
+    <div class="panorama" aria-hidden="true">
+      {{ range $i, $scene := $scenes }}
+        {{ $image := resources.Get (printf "images/apps/stillmotion/scenes/%s.jpg" .id) }}
+        {{ $large := $image.Resize "1920x webp q85" }}
+        {{ $small := $image.Resize "960x webp q84" }}
+        <div class="scene {{ .id }}{{ if not $i }} current{{ end }}">
+          <img {{ if $i }}data-{{ end }}src="{{ $large.RelPermalink }}" {{ if $i }}data-{{ end }}srcset="{{ $small.RelPermalink }} 960w, {{ $large.RelPermalink }} 1920w" {{ if not $i }}fetchpriority="high"{{ end }} alt="">
+          {{ if .video }}<video data-src="/stillmotion/{{ .id }}.mp4" muted playsinline loop preload="none"></video>{{ end }}
         </div>
       {{ end }}
     </div>
-    <small>{{ partial "stillmotion-text.html" $c.cloudNote }}</small>
-  </section>
-  <section class="sm-section">
-    <h2>{{ partial "stillmotion-text.html" $c.pricingTitle }}</h2>
-    <div class="sm-pricing">
-      <div>
-        <h3>{{ $c.freeTitle }}</h3>
-        <p>{{ partial "stillmotion-text.html" $c.freeIntro }}</p>
-        <ul>{{ range $c.free }}<li>{{ partial "stillmotion-text.html" . }}</li>{{ end }}</ul>
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <p class="platform">{{ partial "sm-icon.html" "phone" }}{{ $c.platform }}</p>
+        <h1>{{ range $c.headline }}<span>{{ . }}</span>{{ end }}</h1>
+        <p class="lead">{{ partial "stillmotion-text.html" $c.intro }}</p>
+        <div class="actions">
+          <a class="watch" href="#features">{{ partial "sm-icon.html" "play" }}{{ $c.explore }}</a>
+          <a href="#tiles">{{ $c.tryTiles }}{{ partial "sm-icon.html" "down" }}</a>
+        </div>
       </div>
-      <div class="sm-pro">
-        <h3>StillMotion Pro</h3>
-        <p class="sm-price">{{ partial "stillmotion-text.html" $c.proPrice }}</p>
-        <ul>{{ range $c.pro }}<li>{{ partial "stillmotion-text.html" . }}</li>{{ end }}</ul>
+      <div class="film" aria-label="{{ if $ja }}スライドショー{{ else }}Slideshow{{ end }}" role="group">
+        <button type="button" class="toggle round" data-play="{{ $c.play }}" data-pause="{{ $c.stop }}" aria-label="{{ $c.play }}">
+          <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/></svg>
+          {{ partial "sm-icon.html" "play" }}{{ partial "sm-icon.html" "pause" }}
+        </button>
+        <div class="strip">
+          {{ range $i, $scene := $scenes }}
+            {{ $thumb := (resources.Get (printf "images/apps/stillmotion/scenes/%s.jpg" .id)).Fill "180x112 webp q82" }}
+            <button type="button" data-scene="{{ $i }}" aria-pressed="{{ eq $i 0 }}" aria-label="{{ index . $lang }}{{ if .video }} ({{ if $ja }}動画{{ else }}Video{{ end }}){{ end }}">
+              <img src="{{ $thumb.RelPermalink }}" alt="" width="90" height="56">
+              {{ if .video }}{{ partial "sm-icon.html" "play" }}{{ end }}
+            </button>
+          {{ end }}
+        </div>
+        <div class="stepper">
+          <span class="position"><b>01</b> / {{ printf "%02d" (len $scenes) }}</span>
+          <button type="button" class="round prev" aria-label="{{ if $ja }}前のスライド{{ else }}Previous slide{{ end }}">{{ partial "sm-icon.html" "left" }}</button>
+          <button type="button" class="round next" aria-label="{{ if $ja }}次のスライド{{ else }}Next slide{{ end }}">{{ partial "sm-icon.html" "right" }}</button>
+        </div>
       </div>
     </div>
   </section>
-  <section class="sm-section sm-faq">
-    <h2>{{ partial "stillmotion-text.html" $c.faqTitle }}</h2>
+  <section id="tiles" class="wrap block-space split">
+    <div class="tile-copy">
+      <h2>{{ partial "stillmotion-text.html" $c.tilesTitle }}</h2>
+      <p>{{ partial "stillmotion-text.html" $c.tilesText }}</p>
+      <div class="tools">
+        <div class="layouts" role="group" aria-label="{{if $ja}}レイアウト{{else}}Layout{{end}}">
+          {{ range $i,$shape := slice "tiles" "columns" "rows" }}
+            <button type="button" data-layout="{{ $shape }}" aria-pressed="{{ eq $i 0 }}" aria-label="{{ index $c.tileLayouts $i }}" title="{{ index $c.tileLayouts $i }}">{{ partial "sm-icon.html" $shape }}</button>
+          {{ end }}
+        </div>
+        <button class="toggle tile-toggle" type="button" data-play="{{ $c.play }}" data-pause="{{ $c.stop }}" aria-label="{{ $c.play }}">{{ partial "sm-icon.html" "play" }}{{ partial "sm-icon.html" "pause" }}</button>
+      </div>
+    </div>
+    <figure class="try">
+      <div class="board" data-mode="tiles">
+        {{ range slice (index $scenes 1) (index $scenes 4) (index $scenes 2) (index $scenes 3) }}
+          {{ $img := (resources.Get (printf "images/apps/stillmotion/scenes/%s.jpg" .id)).Resize "900x webp q83" }}
+          <button type="button" class="tile" aria-pressed="false" aria-label="{{ index . $lang }}" aria-describedby="how">
+            <img loading="lazy" src="{{ $img.RelPermalink }}" alt="" draggable="false">
+            {{ if .video }}<video data-src="/stillmotion/{{ .id }}.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><span class="video-mark">{{ partial "sm-icon.html" "play" }}</span>{{ end }}
+          </button>
+        {{ end }}
+      </div>
+      <figcaption id="how" data-next="{{ $c.tileNext }}" data-done="{{ $c.tileDone }}">{{ partial "sm-icon.html" "move" }}<span aria-live="polite">{{ partial "stillmotion-text.html" $c.tileHelp }}</span></figcaption>
+    </figure>
+  </section>
+  <section id="features" class="cinema">
+    <div class="wrap block-space tour">
+      <h2>{{ partial "stillmotion-text.html" $c.demosTitle }}</h2>
+      <div class="chapters">
+        {{ range $i, $d := $c.demos }}
+          {{ $name := index (slice "slideshow" "tiles" "save") $i }}
+          <div class="chapter">
+            <button type="button" data-demo="/stillmotion/demos/{{ $name }}-{{ $lang }}" aria-controls="screen" aria-pressed="false">
+              <span class="round">{{ partial "sm-icon.html" "play" }}{{ partial "sm-icon.html" "pause" }}</span>
+              <strong>{{ .title }}{{ if $i }} <em>Pro</em>{{ end }}</strong>
+              <time>{{ index (slice "0:19" "0:26" "0:20") $i }}</time>
+            </button>
+            <p>{{ partial "stillmotion-text.html" .text }}</p>
+            <noscript><a href="/stillmotion/demos/{{ $name }}-{{ $lang }}.mp4">{{ $c.play }} · {{ .title }}</a></noscript>
+          </div>
+        {{ end }}
+      </div>
+      <figure class="preview">
+        <div class="phone">
+          <img src="/stillmotion/library-{{ $lang }}.webp" width="600" height="1304" alt="{{ if $ja }}StillMotionのメディア一覧{{ else }}Media library in StillMotion{{ end }}" loading="lazy">
+          <video id="screen" hidden muted playsinline preload="none"></video>
+          <button type="button" class="screen-cover" aria-label="{{ $c.explore }}"><span>{{ partial "sm-icon.html" "play" }}</span></button>
+        </div>
+        <div class="transport" hidden>
+          <button type="button" class="toggle" data-play="{{ $c.play }}" data-pause="{{ $c.stop }}" aria-label="{{ $c.play }}">{{ partial "sm-icon.html" "play" }}{{ partial "sm-icon.html" "pause" }}</button>
+          <input type="range" min="0" max="100" step=".1" value="0" aria-label="{{ if $ja }}動画の再生位置{{ else }}Seek through demo{{ end }}">
+          <time>0:00</time>
+        </div>
+        <p class="video-error" role="status" hidden>{{ if $ja }}動画を再生できませんでした。もう一度お試しください。{{ else }}The video could not play. Please try again.{{ end }}</p>
+      </figure>
+    </div>
+  </section>
+  <section id="sources" class="wrap block-space">
+    <div class="section-intro">
+      <h2>{{ partial "stillmotion-text.html" $c.sourcesTitle }}</h2>
+      <p>{{ partial "stillmotion-text.html" $c.sourcesIntro }}</p>
+    </div>
+    <div class="sources">
+      {{ range $i, $source := $c.sources }}
+        <div>
+          {{ partial "sm-icon.html" (index (slice "album" "cloud" "drive" "flower" "computer" "ssh") $i) }}
+          <h3>{{ .name }}{{ with .status }}<small>{{ . }}</small>{{ end }}</h3>
+          <p>{{ partial "stillmotion-text.html" .text }}</p>
+          {{ if eq $i 4 }}<a class="server" href="/{{ $lang }}/downloads/stillmotion-server/">{{ $c.server }} {{ partial "sm-icon.html" "right" }}</a>{{ end }}
+        </div>
+      {{ end }}
+    </div>
+    <small class="note">{{ partial "stillmotion-text.html" $c.cloudNote }}</small>
+    <div class="formats"><h3>{{ $c.formatsTitle }}</h3>
+      <div>{{ range slice "JPEG" "HEIC" "GIF" "WebP" "RAW" "MP4" "MOV" "MKV" "WebM" }}<span>{{ . }}</span>{{ end }}</div>
+      <small>{{ partial "stillmotion-text.html" $c.formatsText }}</small>
+    </div>
+  </section>
+  <section id="pricing">
+    <div class="wrap block-space">
+      <h2>{{ partial "stillmotion-text.html" $c.pricingTitle }}</h2>
+      <div class="plans">
+        {{ range $i,$items := slice $c.free $c.pro }}
+          <div>
+            <h3>StillMotion {{ if $i }}<em>Pro</em>{{ else }}<span>{{ $c.freeTitle }}</span>{{ end }}</h3>
+            <p>{{ partial "stillmotion-text.html" (cond (eq $i 0) $c.freeIntro $c.proPrice) }}</p>
+            <ul>{{ range $items }}<li>{{ partial "sm-icon.html" "check" }}<span>{{ partial "stillmotion-text.html" . }}</span></li>{{ end }}</ul>
+          </div>
+        {{ end }}
+      </div>
+      <div class="coming">{{ partial "sm-icon.html" "phone" }}{{ $c.availability }}</div>
+    </div>
+  </section>
+  <section id="faq" class="wrap block-space sm-faq">
+    <h2>{{ $c.faqTitle }}</h2>
     {{ range $c.faq }}
       <details>
         <summary><span>{{ partial "stillmotion-text.html" .q }}</span></summary>
-        <div class="sm-answer">
-          {{ range .a }}<p>{{ partial "stillmotion-text.html" . }}</p>{{ end }}
-        </div>
+        <div class="sm-answer">{{ range .a }}<p>{{ partial "stillmotion-text.html" . }}</p>{{ end }}</div>
       </details>
     {{ end }}
   </section>
-  <footer class="sm-footer"><a href="{{ printf "/%s/apps/stillmotion/privacy/" $lang }}">{{ $c.privacy }}</a><a href="{{ printf "/%s/apps/stillmotion/terms/" $lang }}">{{ $c.terms }}</a><a href="{{ printf "/%s/contact/" $lang }}">{{ $c.contact }}</a><a href="{{ printf "/%s/downloads/stillmotion-server/" $lang }}">{{ $c.server }}</a></footer>
-</article>
-{{ end }}
+</main>
+<footer id="site-footer">
+  <div class="wrap">
+    <a class="brand" href="#the-top"><img src="{{ $icon.RelPermalink }}" width="34" height="34" alt="">StillMotion</a>
+    <nav><a href="/{{ $lang }}/apps/stillmotion/privacy/">{{ $c.privacy }}</a><a href="/{{ $lang }}/apps/stillmotion/terms/">{{ $c.terms }}</a><a href="/{{ $lang }}/contact/">{{ $c.contact }}</a></nav>
+    <a id="scroll-to-top" class="round" href="#the-top" aria-label="{{ i18n "nav.scroll_to_top_title" }}">{{ partial "sm-icon.html" "down" }}</a>
+    <div class="credits"><a href="/{{ $lang }}/">yohaku</a> <a href="/{{ $lang }}/apps/">Apps</a><span>© {{ now.Year }} Takumi Iida</span></div>
+  </div>
+</footer>
+{{ with resources.Get "js/stillmotion.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+</body>
+</html>

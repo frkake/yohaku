@@ -13,3 +13,12 @@
 {{ with .Params.app }}
   {{ partial "schema-software.html" (dict "app" . "page" $) }}
 {{ end }}
+
+{{ if eq .Layout "stillmotion" }}
+  {{ with resources.Get "css/stillmotion.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "images/apps/stillmotion/scenes/summit.jpg" }}
+    {{ $share := .Fill "1200x630 jpg q85" }}
+    <meta property="og:image" content="{{ $share.Permalink }}">
+    <meta name="twitter:image" content="{{ $share.Permalink }}">
+  {{ end }}
+{{ end }}

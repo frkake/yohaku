@@ -10,22 +10,31 @@ app:
 showTableOfContents: false
 showcase:
   platform: "A media viewer for iPhone and iPad"
-  headline: "One slideshow for photos and videos."
-  intro: "Go from a still of the shore to a clip of the waves. Select photos and videos together and play them in order on your iPhone or iPad."
+  headline: ["A photo. A video.", "The same story."]
+  intro: "Play photos and videos in one slideshow, straight from your cloud storage, computer or camera roll."
+  availability: "Coming to iPhone and iPad"
+  explore: "See it in action"
+  tryTiles: "Try tile view"
   navigation: "On this page"
-  explore: "See the app"
-  sourcesLink: "Media sources"
-  availability: "Coming to iPhone and iPad. No ads."
-  featuresTitle: "See the whole trip, or look closer."
-  features:
-    - title: "One slideshow for photos and videos"
-      text: "A photo, followed by a video, without opening each file separately. Pro adds shuffle and adjustable intervals."
-    - title: "Up to 30 items, side by side"
-      text: "Compare photos or play videos in a tile layout that adapts to your selection. Drag to rearrange. Available with Pro."
-    - title: "Familiar formats, and a few more"
-      text: "Open JPEG, HEIC, GIF and WebP, along with RAW images and videos such as MKV and WebM. Compatibility depends on the file contents and your device."
+  links: ["Tile view", "Demos", "Sources", "Pricing", "FAQ"]
+  play: "Play"
+  stop: "Pause"
+  tilesTitle: "Move the tiles. Keep the moment."
+  tilesText: "Play videos side by side with photos. With Pro, you can arrange up to 30 items in one view."
+  tileHelp: "Drag a tile or select two tiles to swap their positions."
+  tileNext: "Select a second tile to swap with the first."
+  tileDone: "Tiles swapped."
+  tileLayouts: ["Equal tiles", "Larger on the left", "Larger on top"]
+  demosTitle: "A closer look at StillMotion."
+  demos:
+    - title: "From photos to video"
+      text: "Videos play automatically as you move through photos. Pro adds shuffle and adjustable intervals."
+    - title: "Rearrange while playing"
+      text: "Press and hold a tile, then drag it into place without pausing your videos."
     - title: "Take favorites offline"
-      text: "With Pro, save a selection inside StillMotion before you leave. Export supported items to Photos or Files whenever you choose."
+      text: "Save a selection in the app before you travel. Export supported files to Photos or Files whenever you like."
+  formatsTitle: "Supported file formats"
+  formatsText: "Playback depends on your device and the contents of each file."
   sourcesTitle: "Browse right where you store your media."
   sourcesIntro: "Scan the thumbnails first. StillMotion caches recently viewed media on your device to open it faster next time."
   sources:
