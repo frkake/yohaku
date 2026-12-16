@@ -94,7 +94,22 @@
 .sm .tools .tile-toggle {width:50px;height:50px;border-radius:15px}
 .sm .tools button:hover {color:var(--accent)}
 .sm .tools button[aria-pressed=true] {background:var(--paper);box-shadow:0 2px 5px #0d223422;color:var(--ink)}
-.board {display:grid;position:relative;aspect-ratio:1.42;gap:5px;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;border-radius:21px}
+/* Landscape tablet. Keep the bezel outside the interactive grid. */
+.tablet {
+  --bezel:clamp(11px,1.5vw,20px);--corner:clamp(19px,2.55vw,34px);
+  position:relative;padding:var(--bezel);border-radius:var(--corner);background:#090a0b;
+  box-shadow:inset 0 0 0 1px #555a62,inset 0 0 0 2px #b5b9bf,inset 0 0 0 3px #363940,
+             0 2px 3px #0b203733,0 24px 38px -19px #0b20375c;
+}
+.tablet::before,.tablet::after,.board::after {content:"";position:absolute;pointer-events:none}
+.tablet::before {
+  top:calc(var(--bezel)*.55);left:50%;transform:translate(-50%,-50%);
+  width:calc(var(--bezel)*.34);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 65% 35%,#45577c,#182334 36%,#030409 74%);box-shadow:0 0 0 1px #25272b;
+}
+.tablet::after {top:9%;right:-2px;width:2px;height:7%;border-radius:0 2px 2px 0;background:#737881}
+.board {display:grid;position:relative;aspect-ratio:4/3;gap:clamp(2px,.22vw,3px);grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;border-radius:calc(var(--corner) - var(--bezel) + 2px)}
+.board::after {bottom:1.5%;left:38%;width:24%;height:clamp(2px,.32vw,4px);background:#fffe;box-shadow:0 0 2px #0006;border-radius:5px;z-index:3}
 .board[data-mode=columns] {grid-template-columns:1.8fr 1fr;grid-template-rows:repeat(3,1fr);grid-auto-flow:column}
 .board[data-mode=rows] {grid-template-columns:repeat(3,1fr);grid-template-rows:1.8fr 1fr}
 .board[data-mode=columns] .tile.leader {grid-row:span 3}
@@ -106,7 +121,7 @@
 .sm .tile[aria-pressed=true] {touch-action:none}
 .sm .tile.picked {opacity:.55;cursor:grabbing}
 .sm .tile:is(.target,[aria-pressed=true],:focus-visible) {outline:4px solid #41c7fd;outline-offset:-5px;z-index:2}
-.try figcaption {justify-content:center;gap:8px;margin-top:15px;font-size:14px;line-height:1.7;color:var(--text);text-align:center;min-height:26px}
+.try figcaption {justify-content:center;gap:8px;margin-top:22px;font-size:14px;line-height:1.7;color:var(--text);text-align:center;min-height:26px}
 .try figcaption svg {width:16px}
 /* Actual device recordings */
 .cinema,#pricing {background:var(--wash)}
@@ -116,7 +131,7 @@
 .phone>video,.phone>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#050607}
 .tour h2 {align-self:end;margin-bottom:34px}
 .chapters {align-self:start}
-.chapter {border-top:1px solid var(--line);padding:20px 0}
+.chapter {border-top:1px solid var(--line);padding:15px 0}
 .chapter:last-child {border-bottom:1px solid var(--line)}
 .sm .chapter button {width:100%;text-align:left;gap:14px;line-height:1.6}
 .chapter strong {font-size:19px;font-weight:650;letter-spacing:-.02em}
@@ -130,6 +145,7 @@
 .screen-cover span {width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#081525bb;backdrop-filter:blur(10px);color:white;box-shadow:0 2px 20px #0002}
 .screen-cover:hover span {background:#081525}
 .sm .screen-cover:focus-visible {outline-offset:-5px}
+.source-caption {position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);width:min(84vw,360px);color:var(--text);font-size:13px;line-height:1.6;text-align:center;text-wrap:balance}
 .transport {position:absolute;top:calc(100% + 13px);width:100%;gap:10px}
 .transport input {min-width:0;flex:1;accent-color:var(--accent)}
 .transport button {width:36px;height:40px}
@@ -137,6 +153,9 @@
 /* Sources, plans and FAQ */
 .section-intro {display:grid;grid-template-columns:46% 49%;gap:5%;align-items:center}
 .section-intro p {margin:0}
+.watch-sources {display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;color:var(--accent);font-size:15px;font-weight:600}
+.watch-sources svg {width:16px}
+.watch-sources:hover {text-decoration:underline;text-underline-offset:4px}
 .sources {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 5%;margin:62px 0 34px}
 .sources>div {border-top:1px solid var(--line);padding-top:26px}
 .sources>div>svg {width:29px;height:29px;color:var(--accent);stroke-width:1.5}
@@ -186,6 +205,7 @@
   .sm .brand {font-size:21px;gap:8px}
   .split {grid-template-columns:40% 55%;gap:5%}
   .tour {grid-template-columns:40% 55%;column-gap:5%}
+  .source-caption {width:36vw}
   .sources {grid-template-columns:1fr 1fr}
   .plans>div {padding-inline:6%}
 }
@@ -222,12 +242,11 @@
   .tile-copy {padding:0}
   .tile-copy p,.section-intro p {font-size:16px;margin-top:16px}
   .tools {margin:22px 0}
-  .board {aspect-ratio:1.08;border-radius:15px;gap:3px}
   .try figcaption {font-size:13px;min-height:45px}
   .tour {display:flex;flex-direction:column;gap:30px}
   .tour h2 {align-self:start;margin:0}
   .chapters {width:100%;order:3}
-  .preview {margin-bottom:30px}
+  .preview {margin:39px 0 38px}
   .phone {width:clamp(180px,54vw,228px)}
   .chapter {padding:16px 0}
   .chapter strong {font-size:17px}
@@ -249,6 +268,9 @@
   .credits {order:2;gap:15px}
 }
 @media(max-width:580px) {
+  .sm .tile .video-mark {left:7px;bottom:7px;width:21px;height:21px}
+  .video-mark svg {width:11px}
+  .chapter strong {text-wrap:balance}
   .sources {grid-template-columns:1fr;gap:20px}
   .sources>div {position:relative;padding:20px 0 0 42px}
   .sources>div>svg {position:absolute;left:0;top:22px;width:24px;height:24px}

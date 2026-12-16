@@ -217,6 +217,7 @@
   function start(btn) {
     cover.hidden = true
     chapter = btn
+    one('.source-caption').hidden = btn.id !== 'demo-sources'
     screen.hidden = bar.hidden = false
     screen.setAttribute('aria-label',btn.querySelector('strong').textContent)
     screen.poster = btn.dataset.demo+'.jpg'
@@ -242,22 +243,28 @@
   play.onclick = toggleDemo
   cover.onclick = () => { start(chapters[0]); play.focus({preventScroll:true}) }
   screen.onclick = toggleDemo
+  const preview = one('.preview')
+  function showPreview() {
+    preview.scrollIntoView({block:'center'})
+    play.focus({preventScroll:true})
+  }
   chapters.forEach(btn => {
     btn.onclick = () => {
       if (btn === chapter && !screen.error) toggleDemo()
       else start(btn)
-      if (matchMedia('(max-width: 760px)').matches && !screen.paused) {
-        one('.preview').scrollIntoView({block:'center'})
-      }
+      const bounds = preview.getBoundingClientRect()
+      if (!screen.paused && (bounds.top < 56 || bounds.bottom + 56 > innerHeight)) showPreview()
     }
   })
-  one('.watch').onclick = e => {
-    e.preventDefault()
-    start(chapters[0])
-    const mobile = matchMedia('(max-width: 760px)').matches
-    one(mobile ? '.preview' : '#features').scrollIntoView({block:'center'})
-    play.focus({preventScroll:true})
+  function watch(link, btn) {
+    link.onclick = e => {
+      e.preventDefault()
+      start(btn)
+      showPreview()
+    }
   }
+  watch(one('.watch'), chapters[0])
+  watch(one('.watch-sources'), one('#demo-sources'))
   observe(screen, active => {
     if (!active && !screen.paused && screen.currentTime > 1) screen.pause()
   })

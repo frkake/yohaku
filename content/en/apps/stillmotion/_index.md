@@ -26,12 +26,26 @@ showcase:
   tileDone: "Tiles swapped."
   tileLayouts: ["Equal tiles", "Larger on the left", "Larger on top"]
   demosTitle: "A closer look at StillMotion."
+  watchSources: "Watch the grid load (12s demo)"
+  sourceCaption: "iPhone Simulator · Local server · Real time"
   demos:
-    - title: "From photos to video"
+    - id: slideshow
+      duration: "0:19"
+      title: "From photos to video"
       text: "Videos play automatically as you move through photos. Pro adds shuffle and adjustable intervals."
-    - title: "Rearrange while playing"
+    - id: sources
+      duration: "0:12"
+      title: "Browse sources"
+      text: "See Dropbox, Google Drive and SSH in the source list. Then watch Pro load thumbnails for 53 photos and 11 videos from 15 local server folders."
+    - id: tiles
+      duration: "0:26"
+      pro: true
+      title: "Rearrange while playing"
       text: "Press and hold a tile, then drag it into place without pausing your videos."
-    - title: "Take favorites offline"
+    - id: save
+      duration: "0:20"
+      pro: true
+      title: "Take favorites offline"
       text: "Save a selection in the app before you travel. Export supported files to Photos or Files whenever you like."
   formatsTitle: "Supported file formats"
   formatsText: "Playback depends on your device and the contents of each file."

@@ -82,14 +82,16 @@
       </div>
     </div>
     <figure class="try">
-      <div class="board" data-mode="tiles">
-        {{ range slice (index $scenes 1) (index $scenes 4) (index $scenes 2) (index $scenes 3) }}
-          {{ $img := (resources.Get (printf "images/apps/stillmotion/scenes/%s.jpg" .id)).Resize "900x webp q83" }}
-          <button type="button" class="tile" aria-pressed="false" aria-label="{{ index . $lang }}" aria-describedby="how">
-            <img loading="lazy" src="{{ $img.RelPermalink }}" alt="" draggable="false">
-            {{ if .video }}<video data-src="/stillmotion/{{ .id }}.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><span class="video-mark">{{ partial "sm-icon.html" "play" }}</span>{{ end }}
-          </button>
-        {{ end }}
+      <div class="tablet">
+        <div class="board" data-mode="tiles">
+          {{ range slice (index $scenes 1) (index $scenes 4) (index $scenes 2) (index $scenes 3) }}
+            {{ $img := (resources.Get (printf "images/apps/stillmotion/scenes/%s.jpg" .id)).Resize "900x webp q83" }}
+            <button type="button" class="tile" aria-pressed="false" aria-label="{{ index . $lang }}" aria-describedby="how">
+              <img loading="lazy" src="{{ $img.RelPermalink }}" alt="" draggable="false">
+              {{ if .video }}<video data-src="/stillmotion/{{ .id }}.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><span class="video-mark">{{ partial "sm-icon.html" "play" }}</span>{{ end }}
+            </button>
+          {{ end }}
+        </div>
       </div>
       <figcaption id="how" data-next="{{ $c.tileNext }}" data-done="{{ $c.tileDone }}">{{ partial "sm-icon.html" "move" }}<span aria-live="polite">{{ partial "stillmotion-text.html" $c.tileHelp }}</span></figcaption>
     </figure>
@@ -98,16 +100,15 @@
     <div class="wrap block-space tour">
       <h2>{{ partial "stillmotion-text.html" $c.demosTitle }}</h2>
       <div class="chapters">
-        {{ range $i, $d := $c.demos }}
-          {{ $name := index (slice "slideshow" "tiles" "save") $i }}
+        {{ range $c.demos }}
           <div class="chapter">
-            <button type="button" data-demo="/stillmotion/demos/{{ $name }}-{{ $lang }}" aria-controls="screen" aria-pressed="false">
+            <button type="button" id="demo-{{ .id }}" data-demo="/stillmotion/demos/{{ .id }}-{{ $lang }}" aria-controls="screen" aria-pressed="false">
               <span class="round">{{ partial "sm-icon.html" "play" }}{{ partial "sm-icon.html" "pause" }}</span>
-              <strong>{{ .title }}{{ if $i }} <em>Pro</em>{{ end }}</strong>
-              <time>{{ index (slice "0:19" "0:26" "0:20") $i }}</time>
+              <strong>{{ .title }}{{ if .pro }} <em>Pro</em>{{ end }}</strong>
+              <time>{{ .duration }}</time>
             </button>
             <p>{{ partial "stillmotion-text.html" .text }}</p>
-            <noscript><a href="/stillmotion/demos/{{ $name }}-{{ $lang }}.mp4">{{ $c.play }} · {{ .title }}</a></noscript>
+            <noscript><a href="/stillmotion/demos/{{ .id }}-{{ $lang }}.mp4">{{ $c.play }} · {{ .title }}</a></noscript>
           </div>
         {{ end }}
       </div>
@@ -123,13 +124,17 @@
           <time>0:00</time>
         </div>
         <p class="video-error" role="status" hidden>{{ if $ja }}動画を再生できませんでした。もう一度お試しください。{{ else }}The video could not play. Please try again.{{ end }}</p>
+        <figcaption class="source-caption" hidden>{{ partial "stillmotion-text.html" $c.sourceCaption }}</figcaption>
       </figure>
     </div>
   </section>
   <section id="sources" class="wrap block-space">
     <div class="section-intro">
       <h2>{{ partial "stillmotion-text.html" $c.sourcesTitle }}</h2>
-      <p>{{ partial "stillmotion-text.html" $c.sourcesIntro }}</p>
+      <div>
+        <p>{{ partial "stillmotion-text.html" $c.sourcesIntro }}</p>
+        <a class="watch-sources" href="#demo-sources">{{ partial "sm-icon.html" "play" }}{{ $c.watchSources }}</a>
+      </div>
     </div>
     <div class="sources">
       {{ range $i, $source := $c.sources }}

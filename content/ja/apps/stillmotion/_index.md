@@ -26,12 +26,26 @@ showcase:
   tileDone: "タイルを入れ替えました。"
   tileLayouts: ["均等に並べる", "左を大きく", "上を大きく"]
   demosTitle: "実際の操作を|見てみよう。"
+  watchSources: "読み込みの速さを動画で見る（12秒）"
+  sourceCaption: "iPhoneシミュレータで等速収録|（ローカルサーバー接続）"
   demos:
-    - title: "写真から動画へ"
+    - id: slideshow
+      duration: "0:19"
+      title: "写真から動画へ"
       text: "写真を順番に眺めながら、|動画まで自動で再生。|Proではシャッフルや|表示時間の変更もできます。"
-    - title: "再生中に並べ替え"
+    - id: sources
+      duration: "0:12"
+      title: "保存先を選んで一括表示"
+      text: "DropboxやGoogle Drive、|SSHなどが並ぶメニューから|ローカルサーバーへ。|Proで15フォルダ分の|写真53枚と動画11本を|一度に表示します。"
+    - id: tiles
+      duration: "0:26"
+      pro: true
+      title: "再生中に並べ替え"
       text: "タイルを長押しして、|好きな位置に移動。|動画を止めずに|レイアウトを調整できます。"
-    - title: "オフラインで楽しむ"
+    - id: save
+      duration: "0:20"
+      pro: true
+      title: "オフラインで楽しむ"
       text: "出発前にまとめて|アプリ内へ保存。|対応するファイルは|「写真」や「ファイル」にも|書き出せます。"
   formatsTitle: "対応ファイル形式"
   formatsText: "ファイルの内容や端末によっては|開けない場合があります。"
