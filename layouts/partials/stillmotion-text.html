@@ -1,0 +1,6 @@
+{{- /* Keep short phrases together when they fit. A pipe marks an optional wrap, never a forced break. */ -}}
+{{- if in . "|" -}}
+  {{- range split . "|" -}}<span class="sm-phrase">{{ . }}</span>{{- end -}}
+{{- else -}}
+  {{- . -}}
+{{- end -}}

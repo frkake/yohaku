@@ -54,13 +54,24 @@ showcase:
   faqTitle: "Before you start."
   faq:
     - q: "Which devices are supported?"
-      a: "This release is planned for iPhone and iPad. The current build requires iOS 26.2 or iPadOS 26.2 or later."
+      a:
+        - "This release is planned for iPhone and iPad."
+        - "The current build requires iOS 26.2 or iPadOS 26.2 or later."
     - q: "Are my photos or videos sent to the developer?"
-      a: "No media is sent to the developer's servers. The app connects to the source you choose and keeps display caches on your device. Cloud integrations communicate with their provider for authorization and media retrieval."
+      a:
+        - "No media is sent to the developer's servers."
+        - "The app connects to the source you choose and keeps display caches on your device."
+        - "Cloud integrations communicate with their provider for authorization and media retrieval."
     - q: "Can I disconnect and delete stored data?"
-      a: "Signing out in Accounts removes the service's tokens from your device. Clear caches in Settings, and delete offline downloads separately. You can also revoke access in your Google or Dropbox account settings."
+      a:
+        - "Signing out in Accounts removes the service's tokens from your device."
+        - "Clear caches in Settings, and delete offline downloads separately."
+        - "You can also revoke access in your Google or Dropbox account settings."
     - q: "Will every file play?"
-      a: "Even supported extensions can contain codecs, encryption or damaged data that cannot be played. Device capabilities also matter. Try your files in the free version before purchasing Pro."
+      a:
+        - "Even supported extensions can contain codecs, encryption or damaged data that cannot be played."
+        - "Device capabilities also matter."
+        - "Try your files in the free version before purchasing Pro."
   privacy: "Privacy policy"
   terms: "Terms of use"
   contact: "Contact"

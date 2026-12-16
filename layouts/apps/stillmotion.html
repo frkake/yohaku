@@ -11,9 +11,9 @@
         <div><strong>StillMotion</strong><span>{{ $c.platform }}</span></div>
       </header>
       <h1>{{ if $ja }}写真の続きに、<br>動画がある。{{ else }}{{ $c.headline }}{{ end }}</h1>
-      <p class="sm-lead">{{ $c.intro }}</p>
+      <p class="sm-lead">{{ partial "stillmotion-text.html" $c.intro }}</p>
       <nav class="sm-links" aria-label="{{ $c.navigation }}"><a href="#features">{{ $c.explore }}</a><a href="#sources">{{ $c.sourcesLink }}</a></nav>
-      <small>{{ $c.availability }}</small>
+      <small>{{ partial "stillmotion-text.html" $c.availability }}</small>
     </div>
     <figure>
       <div class="sm-mosaic">
@@ -31,8 +31,8 @@
   </section>
   <section id="features" class="sm-experience">
     <img class="sm-device nozoom" src="/stillmotion/library-{{ $lang }}.webp" width="600" height="1304" alt="{{ if $ja }}StillMotionで写真と動画を一覧表示したiPhoneの画面{{ else }}StillMotion showing photos and videos in the iPhone media browser{{ end }}">
-    <div><h2>{{ $c.featuresTitle }}</h2>
-      <div class="sm-features">{{ range $c.features }}<div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div>
+    <div><h2>{{ partial "stillmotion-text.html" $c.featuresTitle }}</h2>
+      <div class="sm-features">{{ range $c.features }}<div><h3>{{ partial "stillmotion-text.html" .title }}</h3><p>{{ partial "stillmotion-text.html" .text }}</p></div>{{ end }}</div>
     </div>
   </section>
   <script>
@@ -53,9 +53,45 @@
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) start()
   })()
   </script>
-  <section id="sources" class="sm-section"><h2>{{ $c.sourcesTitle }}</h2><p>{{ $c.sourcesIntro }}</p><div class="sm-sources">{{ range $c.sources }}<div class="sm-source"><strong>{{ .name }}</strong>{{ with .status }}<span class="sm-state">{{ . }}</span>{{ end }}<p>{{ .text }}</p></div>{{ end }}</div><small>{{ $c.cloudNote }}</small></section>
-  <section class="sm-section"><h2>{{ $c.pricingTitle }}</h2><div class="sm-pricing"><div><h3>{{ $c.freeTitle }}</h3><p>{{ $c.freeIntro }}</p><ul>{{ range $c.free }}<li>{{ . }}</li>{{ end }}</ul></div><div class="sm-pro"><h3>StillMotion Pro</h3><p class="sm-price">{{ $c.proPrice }}</p><ul>{{ range $c.pro }}<li>{{ . }}</li>{{ end }}</ul></div></div></section>
-  <section class="sm-section"><h2>{{ $c.faqTitle }}</h2>{{ range $c.faq }}<details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}</section>
+  <section id="sources" class="sm-section">
+    <h2>{{ partial "stillmotion-text.html" $c.sourcesTitle }}</h2>
+    <p>{{ partial "stillmotion-text.html" $c.sourcesIntro }}</p>
+    <div class="sm-sources">
+      {{ range $c.sources }}
+        <div class="sm-source">
+          <strong>{{ .name }}</strong>{{ with .status }}<span class="sm-state">{{ . }}</span>{{ end }}
+          <p>{{ partial "stillmotion-text.html" .text }}</p>
+        </div>
+      {{ end }}
+    </div>
+    <small>{{ partial "stillmotion-text.html" $c.cloudNote }}</small>
+  </section>
+  <section class="sm-section">
+    <h2>{{ partial "stillmotion-text.html" $c.pricingTitle }}</h2>
+    <div class="sm-pricing">
+      <div>
+        <h3>{{ $c.freeTitle }}</h3>
+        <p>{{ partial "stillmotion-text.html" $c.freeIntro }}</p>
+        <ul>{{ range $c.free }}<li>{{ partial "stillmotion-text.html" . }}</li>{{ end }}</ul>
+      </div>
+      <div class="sm-pro">
+        <h3>StillMotion Pro</h3>
+        <p class="sm-price">{{ partial "stillmotion-text.html" $c.proPrice }}</p>
+        <ul>{{ range $c.pro }}<li>{{ partial "stillmotion-text.html" . }}</li>{{ end }}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="sm-section sm-faq">
+    <h2>{{ partial "stillmotion-text.html" $c.faqTitle }}</h2>
+    {{ range $c.faq }}
+      <details>
+        <summary><span>{{ partial "stillmotion-text.html" .q }}</span></summary>
+        <div class="sm-answer">
+          {{ range .a }}<p>{{ partial "stillmotion-text.html" . }}</p>{{ end }}
+        </div>
+      </details>
+    {{ end }}
+  </section>
   <footer class="sm-footer"><a href="{{ printf "/%s/apps/stillmotion/privacy/" $lang }}">{{ $c.privacy }}</a><a href="{{ printf "/%s/apps/stillmotion/terms/" $lang }}">{{ $c.terms }}</a><a href="{{ printf "/%s/contact/" $lang }}">{{ $c.contact }}</a><a href="{{ printf "/%s/downloads/stillmotion-server/" $lang }}">{{ $c.server }}</a></footer>
 </article>
 {{ end }}

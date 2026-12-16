@@ -44,13 +44,29 @@
 .sm-pricing ul{padding-left:20px;list-style:disc;line-height:2.1}
 .sm-pro{background:var(--sm-paper);padding:28px;border-radius:14px}
 .sm-price{font-size:19px;color:var(--sm-muted)}
-.sm details{border-top:1px solid var(--sm-line);padding:20px 0}
-.sm summary{cursor:pointer;font-weight:600;line-height:1.7}
-.sm details p{max-width:65ch;color:var(--sm-muted)}
+.sm{word-break:normal;overflow-wrap:break-word}
+.sm:lang(ja){line-break:strict;word-break:auto-phrase}
+.sm .sm-phrase{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.sm :is(h2,h3,summary,p,li,small){text-wrap:balance}
+.sm-faq details{border-top:1px solid var(--sm-line)}
+.sm-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-weight:600;line-height:1.6;padding:20px 4px 20px 0}
+.sm-faq summary>span{min-width:0}
+.sm-faq summary::-webkit-details-marker{display:none}
+.sm-faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--sm-blue);border-bottom:2px solid var(--sm-blue);transform:rotate(45deg) translate(-2px,-2px)}
+.sm-faq details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.sm-answer{color:var(--sm-muted);padding-bottom:22px}
+.sm-answer p{margin:0;line-height:1.8}
+.sm-answer p+p{margin-top:.5em}
 .sm-footer{padding:35px 0 60px;display:flex;flex-wrap:wrap;gap:20px;border-top:1px solid var(--sm-line)}
 .sm .sm-experience h3{font-size:18px}
 .sm .sm-experience p{line-height:1.75}
 .sm-state{font-weight:500}
 .sm .sm-footer{gap:16px 24px}
 @media(max-width:960px){.sm .sm-features{grid-template-columns:1fr}.sm-hero{gap:4%}.sm-links{gap:14px;font-size:14px}.sm-links a:first-child{padding:11px 15px}.sm-experience{grid-template-columns:35% 1fr}}
-@media(max-width:750px){.sm-hero,.sm-experience,.sm-sources,.sm-pricing{grid-template-columns:1fr;gap:26px}.sm-hero{padding-top:20px}.sm h1{font-size:clamp(34px,8vw,48px);margin:24px 0 16px}.sm-lead{font-size:16px}.sm-links{margin-top:20px}.sm-hero figure{width:100%;max-width:510px;justify-self:center}.sm-experience{padding:32px 7%;margin-bottom:36px}.sm-device{max-width:195px}.sm-section{padding:36px 0}.sm-pro{padding:24px}.sm-controls{gap:8px;margin-top:6px}.sm-controls button{font-size:13px}.sm-head strong{font-size:22px}}
+@media(max-width:750px){.sm-hero,.sm-experience,.sm-sources,.sm-pricing{grid-template-columns:1fr;gap:26px}.sm-hero{padding-top:20px}.sm h1{font-size:clamp(34px,8vw,48px);margin:24px 0 16px}.sm-lead{font-size:16px}.sm-links{margin-top:20px}.sm-hero figure{width:100%;max-width:510px;justify-self:center}.sm-experience{padding:32px 7%;margin-bottom:36px}.sm-device{max-width:195px}.sm-section{padding:36px 0}.sm-pro{padding:24px 5%}.sm-controls{gap:8px;margin-top:6px}.sm-controls button{font-size:13px}.sm-head strong{font-size:22px}}
+
+/* Keep the theme's floating link out of the text and disclosure controls. */
+@media(max-width:1199px){
+  .sm + #scroll-to-top{position:static;width:fit-content;margin-left:auto;transform:none}
+  .sm .sm-footer{padding-bottom:16px}
+}
