@@ -14,7 +14,9 @@
 .sm-links{gap:22px;margin-top:28px}
 .sm-links a:first-child{background:var(--sm-ink);color:var(--sm-paper);padding:13px 21px;border-radius:30px;text-decoration:none;font-weight:600}
 .sm-mosaic{display:grid;grid-template-columns:43fr 57fr;grid-template-rows:1.1fr 1fr;aspect-ratio:1.13;gap:5px;border-radius:18px;overflow:hidden}
-.sm-mosaic>*{width:100%;height:100%;object-fit:cover;min-width:0;min-height:0}
+/* Keep browser-added video controls inside the tile and size only the media. */
+.sm-video-tile{position:relative;contain:paint;overflow:hidden;min-width:0;min-height:0}
+.sm-mosaic>img,.sm-video-tile>video{width:100%;height:100%;object-fit:cover;min-width:0;min-height:0}
 .sm-mosaic .sm-city{grid-area:1/1/3/2}
 .sm-mosaic.reversed{grid-template-columns:57fr 43fr}
 .sm-mosaic.reversed .sm-city{grid-column:2}

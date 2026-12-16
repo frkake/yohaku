@@ -11,10 +11,10 @@
   {{ $iconDark := resources.Get $app.iconDark }}
   <div class="app-card-icon-wrapper">
     {{ if and $icon $iconDark }}
-      <img src="{{ $icon.RelPermalink }}" alt="{{ $app.name }}" class="app-card-icon app-icon-light" width="80" height="80" loading="lazy">
-      <img src="{{ $iconDark.RelPermalink }}" alt="{{ $app.name }}" class="app-card-icon app-icon-dark" width="80" height="80" loading="lazy">
+      <img src="{{ $icon.RelPermalink }}" alt="{{ $app.name }}" class="app-card-icon app-icon-light nozoom" width="80" height="80" loading="lazy">
+      <img src="{{ $iconDark.RelPermalink }}" alt="{{ $app.name }}" class="app-card-icon app-icon-dark nozoom" width="80" height="80" loading="lazy">
     {{ else if $icon }}
-      <img src="{{ $icon.RelPermalink }}" alt="{{ $app.name }}" class="app-card-icon" width="80" height="80" loading="lazy">
+      <img src="{{ $icon.RelPermalink }}" alt="{{ $app.name }}" class="app-card-icon nozoom" width="80" height="80" loading="lazy">
     {{ end }}
   </div>
 

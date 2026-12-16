@@ -7,7 +7,7 @@
   <section class="sm-hero">
     <div>
       <header class="sm-head">
-        {{ with resources.Get "images/apps/stillmotion/icon.png" }}{{ $icon := .Resize "144x webp" }}<img src="{{ $icon.RelPermalink }}" width="58" height="58" alt="">{{ end }}
+        {{ with resources.Get "images/apps/stillmotion/icon.png" }}{{ $icon := .Resize "144x webp" }}<img class="nozoom" src="{{ $icon.RelPermalink }}" width="58" height="58" alt="">{{ end }}
         <div><strong>StillMotion</strong><span>{{ $c.platform }}</span></div>
       </header>
       <h1>{{ if $ja }}写真の続きに、<br>動画がある。{{ else }}{{ $c.headline }}{{ end }}</h1>
@@ -17,9 +17,11 @@
     </div>
     <figure>
       <div class="sm-mosaic">
-        <img class="sm-city" fetchpriority="high" src="/stillmotion/city.webp" alt="{{ if $ja }}夕暮れの街を走るタクシー{{ else }}Taxis on a city street at dusk{{ end }}">
-        <video muted playsinline loop preload="none" poster="/stillmotion/aurora.jpg" src="/stillmotion/aurora.mp4" aria-label="{{ if $ja }}夜空に揺れるオーロラ{{ else }}Northern lights in motion{{ end }}"></video>
-        <img src="/stillmotion/beach.webp" alt="{{ if $ja }}朝の砂浜と波{{ else }}Waves on a beach at sunrise{{ end }}">
+        <img class="sm-city nozoom" fetchpriority="high" src="/stillmotion/city.webp" alt="{{ if $ja }}夕暮れの街を走るタクシー{{ else }}Taxis on a city street at dusk{{ end }}">
+        <div class="sm-video-tile">
+          <video muted playsinline loop preload="none" poster="/stillmotion/aurora.jpg" src="/stillmotion/aurora.mp4" aria-label="{{ if $ja }}夜空に揺れるオーロラ{{ else }}Northern lights in motion{{ end }}"></video>
+        </div>
+        <img class="nozoom" src="/stillmotion/beach.webp" alt="{{ if $ja }}朝の砂浜と波{{ else }}Waves on a beach at sunrise{{ end }}">
       </div>
       <figcaption class="sm-controls" hidden>
         <button type="button" data-play data-start="{{ if $ja }}動画を再生{{ else }}Play video{{ end }}" data-stop="{{ if $ja }}動画を一時停止{{ else }}Pause video{{ end }}"></button>
@@ -28,7 +30,7 @@
     </figure>
   </section>
   <section id="features" class="sm-experience">
-    <img class="sm-device" src="/stillmotion/library-{{ $lang }}.webp" width="600" height="1304" alt="{{ if $ja }}StillMotionで写真と動画を一覧表示したiPhoneの画面{{ else }}StillMotion showing photos and videos in the iPhone media browser{{ end }}">
+    <img class="sm-device nozoom" src="/stillmotion/library-{{ $lang }}.webp" width="600" height="1304" alt="{{ if $ja }}StillMotionで写真と動画を一覧表示したiPhoneの画面{{ else }}StillMotion showing photos and videos in the iPhone media browser{{ end }}">
     <div><h2>{{ $c.featuresTitle }}</h2>
       <div class="sm-features">{{ range $c.features }}<div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div>
     </div>
